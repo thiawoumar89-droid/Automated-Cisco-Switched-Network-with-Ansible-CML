@@ -1,0 +1,4 @@
+trunks:
+  - GigabitEthernet0/0
+  - GigabitEthernet0/1
+  - GigabitEthernet0/2

@@ -1,0 +1,11 @@
+---
+- name: Sauvegarde des configurations
+  hosts: network
+  gather_facts: false
+  tasks:
+    - name: Récupérer la running-config de chaque équipement
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: ./backups
+          filename: "{{ inventory_hostname }}.cfg"

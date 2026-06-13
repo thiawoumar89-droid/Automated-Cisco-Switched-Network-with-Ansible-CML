@@ -1,0 +1,6 @@
+---
+- name: Configuration baseline des switches
+  hosts: switches
+  gather_facts: false
+  roles:
+    - baseline_l2

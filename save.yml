@@ -1,0 +1,8 @@
+---
+- name: Sauvegarder la configuration (write memory)
+  hosts: network
+  gather_facts: false
+  tasks:
+    - name: Copier running-config vers startup-config
+      cisco.ios.ios_config:
+        save_when: always

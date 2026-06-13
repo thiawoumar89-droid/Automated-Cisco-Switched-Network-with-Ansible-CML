@@ -1,0 +1,11 @@
+# Secrets et mots de passe vault
+.vault_pass
+*.vault_pass
+vault_password*
+
+# Sauvegardes de configs (pas besoin sur Git)
+backups/
+
+# Fichiers temporaires
+*.retry
+*.log
