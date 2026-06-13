@@ -1,0 +1,4 @@
+banner_text: "Acces reserve aux personnes autorisees. Toute intrusion sera poursuivie."
+exec_timeout_min: 5
+ssh_timeout_sec: 60
+ssh_auth_retries: 3

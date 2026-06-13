@@ -1,0 +1,23 @@
+---
+- name: Bannière d'avertissement (login)
+  cisco.ios.ios_banner:
+    banner: login
+    text: "{{ banner_text }}"
+    state: present
+
+- name: Chiffrer les mots de passe en clair dans la config
+  cisco.ios.ios_config:
+    lines:
+      - service password-encryption
+
+- name: Renforcer SSH (timeout et tentatives)
+  cisco.ios.ios_config:
+    lines:
+      - ip ssh time-out {{ ssh_timeout_sec }}
+      - ip ssh authentication-retries {{ ssh_auth_retries }}
+
+- name: Timeout d'inactivité sur les lignes VTY
+  cisco.ios.ios_config:
+    lines:
+      - exec-timeout {{ exec_timeout_min }} 0
+    parents: line vty 0 4

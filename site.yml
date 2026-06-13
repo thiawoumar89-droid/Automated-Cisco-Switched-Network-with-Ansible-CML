@@ -4,3 +4,9 @@
   gather_facts: false
   roles:
     - baseline_l2
+
+- name: Durcissement de tout le parc
+  hosts: network
+  gather_facts: false
+  roles:
+    - hardening
