@@ -2,3 +2,4 @@ router_uplink: Ethernet0/1
 vlan_routing:
   - { vlan_id: 10, ip: 192.168.10.3, mask: 255.255.255.0, vip: 192.168.10.1, priority: 90 }
   - { vlan_id: 30, ip: 192.168.30.3, mask: 255.255.255.0, vip: 192.168.30.1, priority: 110 }
+  - { vlan_id: 99, ip: 192.168.99.3, mask: 255.255.255.0, vip: 192.168.99.1, priority: 90 }
