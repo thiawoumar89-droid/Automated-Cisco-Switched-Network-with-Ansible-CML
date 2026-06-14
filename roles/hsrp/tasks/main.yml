@@ -1,0 +1,23 @@
+---
+- name: Activer l'interface uplink physique
+  cisco.ios.ios_config:
+    lines:
+      - no shutdown
+    parents: "interface {{ router_uplink }}"
+
+- name: Créer les sous-interfaces de routage inter-VLAN
+  cisco.ios.ios_config:
+    lines:
+      - "encapsulation dot1Q {{ item.vlan_id }}"
+      - "ip address {{ item.ip }} {{ item.mask }}"
+    parents: "interface {{ router_uplink }}.{{ item.vlan_id }}"
+  loop: "{{ vlan_routing }}"
+
+- name: Configurer HSRP sur chaque sous-interface
+  cisco.ios.ios_config:
+    lines:
+      - "standby {{ item.vlan_id }} ip {{ item.vip }}"
+      - "standby {{ item.vlan_id }} priority {{ item.priority }}"
+      - "standby {{ item.vlan_id }} preempt"
+    parents: "interface {{ router_uplink }}.{{ item.vlan_id }}"
+  loop: "{{ vlan_routing }}"

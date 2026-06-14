@@ -10,3 +10,9 @@
   gather_facts: false
   roles:
     - hardening
+
+- name: Routage inter-VLAN et HSRP sur les routeurs
+  hosts: routers
+  gather_facts: false
+  roles:
+    - hsrp
